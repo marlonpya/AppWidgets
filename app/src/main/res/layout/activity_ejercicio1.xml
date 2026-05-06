@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EJERCICIO 1 – Mostrar Nombre
+    Componentes: TextInputLayout + TextInputEditText, MaterialButton, TextView
+    Objetivo: leer texto del usuario y mostrarlo en pantalla.
+
+    REGLA MATERIAL 3:
+    - TextInputLayout envuelve al TextInputEditText para mostrar hint flotante y errores.
+    - Estilo "OutlinedBox" es el recomendado en MD3 para campos de texto.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingTop="48dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Ejercicio 1"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Mostrar Nombre"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+    <!--
+        TextInputLayout: contenedor que provee el hint flotante, el contador
+        de caracteres y el mensaje de error. SIN él, el campo es solo un EditText plano.
+        style OutlinedBox → apariencia Material 3 estándar.
+    -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:hint="Escribe tu nombre"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+        <!--
+            TextInputEditText: versión de EditText ajustada para trabajar
+            dentro de TextInputLayout. Maneja correctamente el hint flotante.
+        -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPersonName"
+            android:imeOptions="actionDone" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!--
+        MaterialButton: botón con estados ripple y elevación de MD3.
+        Siempre usar este en lugar de Button o AppCompatButton.
+    -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSaludar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Saludar"
+        style="@style/Widget.Material3.Button" />
+
+    <!--
+        TextView de resultado: comienza vacío, se actualiza desde Kotlin.
+        textAppearanceTitleLarge da énfasis visual al resultado.
+    -->
+    <TextView
+        android:id="@+id/tvResultado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="?attr/colorPrimary" />
+
+</LinearLayout>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EJERCICIO 4 – CheckBox (Selección Múltiple)
+    Componentes: 3x MaterialCheckBox, MaterialButton, TextView
+    Objetivo: mostrar los intereses seleccionados por el usuario.
+    Enseña: isChecked, lógica condicional, selección múltiple.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:paddingTop="48dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="Ejercicio 4"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorPrimary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Intereses (CheckBox)"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Selecciona tus intereses:"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <!--
+            MaterialCheckBox: implementación MD3 del CheckBox clásico.
+            Diferencias visuales frente a CheckBox estándar:
+            - Colores adaptados al tema (colorPrimary en checked)
+            - Animación al cambiar estado
+            - Soporte completo para dark mode
+        -->
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbDeporte"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Deporte"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbMusica"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Música"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbTecnologia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="28dp"
+            android:text="Tecnología"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMostrarIntereses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Ver mis intereses"
+            style="@style/Widget.Material3.Button" />
+
+        <TextView
+            android:id="@+id/tvResultado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+    </LinearLayout>
+</ScrollView>

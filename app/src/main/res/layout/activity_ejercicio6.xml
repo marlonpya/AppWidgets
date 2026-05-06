@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EJERCICIO 6 – Dropdown moderno (reemplaza al Spinner clásico)
+    Componentes: TextInputLayout (ExposedDropdownMenu) + MaterialAutoCompleteTextView, TextView
+    Objetivo: seleccionar un país de una lista y mostrarlo.
+    Enseña: ArrayAdapter, onItemClickListener, ExposedDropdownMenuBox de MD3.
+
+    IMPORTANTE: El estilo del TextInputLayout DEBE ser ExposedDropdownMenu.
+    MaterialAutoCompleteTextView gestiona la apertura del dropdown automáticamente
+    cuando el usuario toca el campo o el ícono.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingTop="48dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Ejercicio 6"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Dropdown (Spinner moderno)"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+    <!--
+        TextInputLayout con estilo ExposedDropdownMenu:
+        - Muestra un ícono de flecha (▼) al lado derecho automáticamente.
+        - El hint flota al seleccionar una opción.
+        - Integra nativamente con MaterialAutoCompleteTextView.
+    -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPais"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:hint="Selecciona un país"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+        <!--
+            MaterialAutoCompleteTextView:
+            - Hereda de AutoCompleteTextView.
+            - Compatible con TextInputLayout para los estilos MD3.
+            - inputType="" es OBLIGATORIO para desactivar el teclado
+              (si no, el usuario puede escribir libremente y no se comporta
+              como un Spinner).
+            - focusable="false" + clickable="true" mejoran la experiencia
+              en algunos dispositivos (ver nota en el Kotlin).
+        -->
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/actvPais"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType=""
+            android:focusable="false" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/tvResultado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorPrimary" />
+
+</LinearLayout>

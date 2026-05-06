@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EJERCICIO 5 – RadioButton (Selección Única)
+    Componentes: RadioGroup + 3x MaterialRadioButton, MaterialButton, TextView
+    Objetivo: seleccionar género y mostrarlo.
+    Enseña: exclusividad de RadioGroup, checkedRadioButtonId, validar selección vacía.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingTop="48dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Ejercicio 5"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Género (RadioButton)"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Selecciona tu género:"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <!--
+        RadioGroup: contenedor OBLIGATORIO para lograr exclusividad.
+        Sin RadioGroup, múltiples RadioButtons son independientes (como CheckBoxes).
+        RadioGroup detecta automáticamente que solo uno puede estar activo.
+
+        - checkedButton: devuelve el ID del RadioButton actualmente marcado
+        - clearCheck(): desmarca todos
+    -->
+    <RadioGroup
+        android:id="@+id/rgGenero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp"
+        android:orientation="vertical">
+
+        <!--
+            MaterialRadioButton: versión MD3 del RadioButton.
+            Diferencia visual: colores del tema, animaciones, dark mode.
+            Diferencia funcional: ninguna (usa la misma lógica de RadioGroup).
+        -->
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbMasculino"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Masculino"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbFemenino"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Femenino"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/rbPrefieroNoDecir"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Prefiero no decirlo"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    </RadioGroup>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnConfirmarGenero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Confirmar"
+        style="@style/Widget.Material3.Button" />
+
+    <TextView
+        android:id="@+id/tvResultado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+</LinearLayout>

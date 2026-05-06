@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EJERCICIO 2 – Contador
+    Componentes: 2x MaterialButton (+1 / -1), TextView
+    Objetivo: incrementar y decrementar un valor numérico.
+
+    Enseña: manejo de estado en variables Kotlin, actualización de UI.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Ejercicio 2"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        android:text="Contador"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+    <!--
+        TextView que muestra el valor actual del contador.
+        textAppearanceDisplayMedium da un tamaño grande y prominente
+        para que el número sea lo más visible de la pantalla.
+    -->
+    <TextView
+        android:id="@+id/tvContador"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        android:text="0"
+        android:textAppearance="?attr/textAppearanceDisplayMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <!--
+        Fila horizontal con los dos botones de acción.
+        Usamos un LinearLayout horizontal para centrarlos juntos.
+    -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!--
+            Botón DECREMENTAR: estilo OutlinedButton para diferenciarlo
+            visualmente del botón principal de incremento.
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDecrementar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="−1"
+            android:textSize="18sp"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!--
+            Botón INCREMENTAR: estilo filled (primario) como acción principal.
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIncrementar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+1"
+            android:textSize="18sp"
+            style="@style/Widget.Material3.Button" />
+
+    </LinearLayout>
+
+</LinearLayout>
